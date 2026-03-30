@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus — Build the Future</title>
+
+    <!-- Fuentes e iconos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* ============================================
+           VARIABLES DE DISEÑO
+           ============================================ */
+        :root {
+            --bg: #050505;
+            --bg-alt: #0a0a0a;
+            --fg: #eaeaea;
+            --fg-dim: #999;
+            --muted: #444;
+            --accent: #00ff88;
+            --accent-soft: rgba(0, 255, 136, 0.10);
+            --accent-glow: rgba(0, 255, 136, 0.25);
+            --card: rgba(255, 255, 255, 0.025);
+            --card-hover: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.06);
+            --border-hover: rgba(0, 255, 136, 0.20);
+        }
+
+        /* ============================================
+           RESET Y BASE
+           ============================================ */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent) var(--bg);
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Scrollbar Webkit */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        /* Focus visible para accesibilidad */
+        *:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        /* ============================================
+           NAVEGACIÓN GLASS
+           ============================================ */
+        .nav-glass {
+            background: rgba(5, 5, 5, 0.65);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--border);
+            transition: background 0.4s ease;
+        }
+
+        .nav-link {
+            color: var(--fg-dim);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 400;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--fg);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-btn {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 7px 18px;
+            border-radius: 100px;
+            border: 1px solid var(--border);
+            color: var(--fg-dim);
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--border-hover);
+            color: var(--accent);
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        #hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        #hero-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        /* Viñeta para enfocar atención al centro */
+        .hero-vignette {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 50%, transparent 30%, var(--bg) 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Resplandor sutil detrás de la esfera */
+        .hero-glow {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 255, 136, 0.06) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 1;
+            animation: glowPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+
+            0%,
+            100% {
+                opacity: 0.6;
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.15);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 780px;
+            padding: 0 24px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -0.035em;
+            margin-bottom: 24px;
+        }
+
+        .hero-content h1 .accent {
+            color: var(--accent);
+        }
+
+        .hero-content p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--fg-dim);
+            font-weight: 300;
+            line-height: 1.65;
+            max-width: 500px;
+            margin: 0 auto 44px;
+        }
+
+        /* Tag flotante */
+        .float-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            border-radius: 100px;
+            background: var(--accent-soft);
+            border: 1px solid rgba(0, 255, 136, 0.12);
+            color: var(--accent);
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            margin-bottom: 30px;
+        }
+
+        .float-tag .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: dotPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes dotPulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.4;
+                transform: scale(0.7);
+            }
+        }
+
+        /* Botón CTA principal */
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 38px;
+            background: var(--accent);
+            color: var(--bg);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: -0.01em;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.2) 50%, transparent 70%);
+            transform: translateX(-120%);
+            transition: transform 0.5s ease;
+        }
+
+        .cta-btn:hover::before {
+            transform: translateX(120%);
+        }
+
+        .cta-btn:hover {
+            box-shadow: 0 0 40px var(--accent-glow), 0 0 100px rgba(0, 255, 136, 0.08);
+            transform: translateY(-3px);
+        }
+
+        .cta-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* ============================================
+           FEATURES
+           ============================================ */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px 30px;
+            transition: all 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+        }
+
+        /* Línea superior luminosa en hover */
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-10px);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            background: var(--accent-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 1.3rem;
+            color: var(--accent);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .feature-card:hover .feature-icon {
+            background: var(--accent);
+            color: var(--bg);
+            transform: scale(1.1) rotate(-5deg);
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            letter-spacing: -0.01em;
+        }
+
+        .feature-card p {
+            color: var(--fg-dim);
+            font-weight: 300;
+            line-height: 1.7;
+            font-size: 0.92rem;
+        }
+
+        /* ============================================
+           SECCIÓN VISUAL — WAVE GRID
+           ============================================ */
+        .wave-container {
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: var(--bg-alt);
+            position: relative;
+        }
+
+        #wave-canvas {
+            width: 100%;
+            height: 480px;
+            display: block;
+        }
+
+        /* ============================================
+           DIVISOR CON GRADIENTE
+           ============================================ */
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 5%, var(--border) 50%, transparent 95%);
+        }
+
+        /* ============================================
+           SCROLL REVEAL
+           ============================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.12s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.24s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.36s;
+        }
+
+        /* ============================================
+           ANIMACIONES DE ENTRADA DEL HERO
+           ============================================ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-fade {
+            animation: fadeInUp 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            opacity: 0;
+        }
+
+        .hero-fade-1 {
+            animation-delay: 0.2s;
+        }
+
+        .hero-fade-2 {
+            animation-delay: 0.45s;
+        }
+
+        .hero-fade-3 {
+            animation-delay: 0.65s;
+        }
+
+        .hero-fade-4 {
+            animation-delay: 0.85s;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        footer a {
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: var(--accent);
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            #wave-canvas {
+                height: 320px;
+            }
+
+            .hero-glow {
+                width: 300px;
+                height: 300px;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* ============================================
+           PREFERS-REDUCED-MOTION
+           ============================================ */
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+
+            .hero-fade {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ======== NAVEGACIÓN ======== -->
+    <nav class="nav-glass fixed top-0 left-0 right-0 z-50" role="navigation" aria-label="Navegación principal">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="text-lg font-bold tracking-tight" style="color:var(--fg);" aria-label="Nexus inicio">
+                <span style="color:var(--accent);">N</span>exus
+            </a>
+            <div class="flex items-center gap-7">
+                <a href="#features" class="nav-link hidden sm:inline">Features</a>
+                <a href="#visual" class="nav-link hidden sm:inline">Tech</a>
+                <a href="#" class="nav-btn hidden sm:inline-flex">Docs</a>
+                <!-- Botón hamburguesa simplificado para mobile -->
+                <button class="sm:hidden"
+                    style="color:var(--fg-dim);background:none;border:none;font-size:1.2rem;cursor:pointer;"
+                    aria-label="Menú">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ======== HERO ======== -->
+    <section id="hero" aria-label="Sección principal">
+        <canvas id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-vignette" aria-hidden="true"></div>
+        <div class="hero-glow" aria-hidden="true"></div>
+
+        <div class="hero-content">
+            <div class="float-tag hero-fade hero-fade-1">
+                <span class="dot" aria-hidden="true"></span>
+                Nueva versión 3.0 disponible
+            </div>
+            <h1 class="hero-fade hero-fade-2">
+                Build the<br><span class="accent">Future</span>
+            </h1>
+            <p class="hero-fade hero-fade-3">
+                Infraestructura digital de nueva generación para equipos que mueven rápido y piensan en grande.
+            </p>
+            <a href="#features" class="cta-btn hero-fade hero-fade-4">
+                Comenzar ahora
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ======== FEATURES ======== -->
+    <section id="features" class="py-28 sm:py-36 px-6" aria-label="Características">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-20 reveal">
+                <p class="text-sm font-medium tracking-widest uppercase mb-4" style="color:var(--accent);">Capacidades
+                </p>
+                <h2 class="text-3xl sm:text-5xl font-bold tracking-tight mb-5">Diseñado para impresionar</h2>
+                <p class="text-base sm:text-lg font-light max-w-md mx-auto" style="color:var(--fg-dim);">
+                    Cada componente está optimizado para ofrecer la mejor experiencia posible.
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <!-- Tarjeta 1 -->
+                <article class="feature-card reveal reveal-delay-1">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-bolt-lightning" aria-hidden="true"></i>
+                    </div>
+                    <h3>Rendimiento extremo</h3>
+                    <p>Respuestas en menos de un milisegundo. Arquitectura optimizada para millones de peticiones sin
+                        degradación.</p>
+                </article>
+                <!-- Tarjeta 2 -->
+                <article class="feature-card reveal reveal-delay-2">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                    </div>
+                    <h3>Seguridad por defecto</h3>
+                    <p>Cifrado end-to-end, zero-trust architecture y auditorías automáticas. Tu data, tu control,
+                        siempre.</p>
+                </article>
+                <!-- Tarjeta 3 -->
+                <article class="feature-card reveal reveal-delay-3">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-cubes" aria-hidden="true"></i>
+                    </div>
+                    <h3>Escala sin límites</h3>
+                    <p>Auto-scaling inteligente que se adapta a tu tráfico en tiempo real. De cero a millones sin
+                        intervención.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ======== SECCIÓN VISUAL ======== -->
+    <section id="visual" class="py-28 sm:py-36 px-6" aria-label="Infraestructura visual">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-14 reveal">
+                <p class="text-sm font-medium tracking-widest uppercase mb-4" style="color:var(--accent);">
+                    Infraestructura</p>
+                <h2 class="text-3xl sm:text-5xl font-bold tracking-tight mb-5">Arquitectura que fluye</h2>
+                <p class="text-base sm:text-lg font-light max-w-md mx-auto" style="color:var(--fg-dim);">
+                    Visualiza cómo tus datos se mueven a través de nuestra red distribuida global.
+                </p>
+            </div>
+            <div class="wave-container reveal">
+                <canvas id="wave-canvas" aria-hidden="true"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ======== CTA FINAL ======== -->
+    <section class="py-28 sm:py-36 px-6" aria-label="Llamada a la acción">
+        <div class="max-w-3xl mx-auto text-center reveal">
+            <h2 class="text-3xl sm:text-5xl font-bold tracking-tight mb-6">
+                Listo para<br><span style="color:var(--accent);">empezar</span>?
+            </h2>
+            <p class="text-base sm:text-lg font-light mb-10" style="color:var(--fg-dim);">
+                Únete a miles de equipos que ya construyen el futuro con Nexus.
+            </p>
+            <a href="#" class="cta-btn">
+                Crear cuenta gratis
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- ======== FOOTER ======== -->
+    <footer class="py-10 px-6" style="border-top:1px solid var(--border);" role="contentinfo">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-sm" style="color:var(--muted);">2025 Nexus. Todos los derechos reservados.</p>
+            <div class="flex items-center gap-6">
+                <a href="#" class="text-sm">GitHub</a>
+                <a href="#" class="text-sm">Docs</a>
+                <a href="#" class="text-sm">Contacto</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======== THREE.JS — IMPORT MAP ======== -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <!-- ======== THREE.JS — ESFERA DE PARTÍCULAS ======== -->
+    <script type="module">
+        import * as THREE from 'three';
+
+        /* ------------------------------------------
+           Configuración de la escena
+           ------------------------------------------ */
+        const canvas = document.getElementById('hero-canvas');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(
+            60,
+            window.innerWidth / window.innerHeight,
+            0.1,
+            100
+        );
+        camera.position.z = 5.5;
+
+        const renderer = new THREE.WebGLRenderer({
+            canvas,
+            alpha: true,
+            antialias: true
+        });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        /* ------------------------------------------
+           Textura de brillo para partículas
+           (generada proceduralmente en canvas 2D)
+           ------------------------------------------ */
+        const texSize = 64;
+        const texCanvas = document.createElement('canvas');
+        texCanvas.width = texSize;
+        texCanvas.height = texSize;
+        const texCtx = texCanvas.getContext('2d');
+        const half = texSize / 2;
+        const grad = texCtx.createRadialGradient(half, half, 0, half, half, half);
+        grad.addColorStop(0, '#00ff88');
+        grad.addColorStop(0.15, 'rgba(0,255,136,0.7)');
+        grad.addColorStop(0.45, 'rgba(0,255,136,0.15)');
+        grad.addColorStop(1, 'rgba(0,255,136,0)');
+        texCtx.fillStyle = grad;
+        texCtx.fillRect(0, 0, texSize, texSize);
+        const particleTexture = new THREE.CanvasTexture(texCanvas);
+
+        /* ------------------------------------------
+           Partículas de la esfera — Distribución Fibonacci
+           (más uniforme que aleatoria pura)
+           ------------------------------------------ */
+        const PARTICLE_COUNT = 2000;
+        const SPHERE_RADIUS = 2.2;
+        const positions = new Float32Array(PARTICLE_COUNT * 3);
+        const originalPositions = new Float32Array(PARTICLE_COUNT * 3);
+        const particleSizes = new Float32Array(PARTICLE_COUNT);
+
+        const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+            // Distribución uniforme en la superficie de una esfera
+            const y = 1 - (i / (PARTICLE_COUNT - 1)) * 2;
+            const radiusAtY = Math.sqrt(Math.max(0, 1 - y * y));
+            const theta = goldenAngle * i;
+
+            const x = Math.cos(theta) * radiusAtY;
+            const z = Math.sin(theta) * radiusAtY;
+
+            positions[i * 3] = x * SPHERE_RADIUS;
+            positions[i * 3 + 1] = y * SPHERE_RADIUS;
+            positions[i * 3 + 2] = z * SPHERE_RADIUS;
+
+            // Guardar posiciones originales para la deformación
+            originalPositions[i * 3] = x * SPHERE_RADIUS;
+            originalPositions[i * 3 + 1] = y * SPHERE_RADIUS;
+            originalPositions[i * 3 + 2] = z * SPHERE_RADIUS;
+
+            // Tamaños variados para profundidad visual
+            particleSizes[i] = Math.random() * 0.5 + 0.5;
+        }
+
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        geometry.setAttribute('aSize', new THREE.BufferAttribute(particleSizes, 1));
+
+        /* ------------------------------------------
+           Shader Material para partículas con glow
+           ------------------------------------------ */
+        const sphereMaterial = new THREE.ShaderMaterial({
+            uniforms: {
+                uTexture: { value: particleTexture },
+                uPixelRatio: { value: Math.min(window.devicePixelRatio, 2) }
+            },
+            vertexShader: `
+                attribute float aSize;
+                uniform float uPixelRatio;
+                varying float vAlpha;
+
+                void main() {
+                    vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+                    float dist = length(mvPos.xyz);
+                    // Desvanecer partículas lejanas
+                    vAlpha = smoothstep(9.0, 1.0, dist);
+                    // Tamaño con corrección de perspectiva
+                    gl_PointSize = aSize * uPixelRatio * (220.0 / -mvPos.z);
+                    gl_PointSize = max(gl_PointSize, 1.0);
+                    gl_Position = projectionMatrix * mvPos;
+                }
+            `,
+            fragmentShader: `
+                uniform sampler2D uTexture;
+                varying float vAlpha;
+
+                void main() {
+                    vec4 tex = texture2D(uTexture, gl_PointCoord);
+                    gl_FragColor = vec4(tex.rgb, tex.a * vAlpha * 0.85);
+                }
+            `,
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending
+        });
+
+        const sphere = new THREE.Points(geometry, sphereMaterial);
+        scene.add(sphere);
+
+        /* ------------------------------------------
+           Partículas ambientales flotantes
+           (añaden profundidad y atmósfera)
+           ------------------------------------------ */
+        const AMBIENT_COUNT = 150;
+        const ambPositions = new Float32Array(AMBIENT_COUNT * 3);
+        const ambSizes = new Float32Array(AMBIENT_COUNT);
+
+        for (let i = 0; i < AMBIENT_COUNT; i++) {
+            ambPositions[i * 3] = (Math.random() - 0.5) * 14;
+            ambPositions[i * 3 + 1] = (Math.random() - 0.5) * 9;
+            ambPositions[i * 3 + 2] = (Math.random() - 0.5) * 8 - 1;
+            ambSizes[i] = Math.random() * 0.25 + 0.08;
+        }
+
+        const ambGeo = new THREE.BufferGeometry();
+        ambGeo.setAttribute('position', new THREE.BufferAttribute(ambPositions, 3));
+        ambGeo.setAttribute('aSize', new THREE.BufferAttribute(ambSizes, 1));
+
+        const ambMaterial = new THREE.ShaderMaterial({
+            uniforms: {
+                uTexture: { value: particleTexture },
+                uPixelRatio: { value: Math.min(window.devicePixelRatio, 2) }
+            },
+            vertexShader: sphereMaterial.vertexShader,
+            fragmentShader: sphereMaterial.fragmentShader,
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending
+        });
+
+        const ambient = new THREE.Points(ambGeo, ambMaterial);
+        scene.add(ambient);
+
+        /* ------------------------------------------
+           Seguimiento del mouse / touch
+           ------------------------------------------ */
+        const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.tx = (e.clientX / window.innerWidth) * 2 - 1;
+            mouse.ty = -(e.clientY / window.innerHeight) * 2 + 1;
+        });
+
+        window.addEventListener('touchmove', (e) => {
+            const t = e.touches[0];
+            mouse.tx = (t.clientX / window.innerWidth) * 2 - 1;
+            mouse.ty = -(t.clientY / window.innerHeight) * 2 + 1;
+        }, { passive: true });
+
+        /* ------------------------------------------
+           Bucle de animación principal
+           ------------------------------------------ */
+        const clock = new THREE.Clock();
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const t = clock.getElapsedTime();
+
+            // Suavizado del mouse
+            mouse.x += (mouse.tx - mouse.x) * 0.04;
+            mouse.y += (mouse.ty - mouse.y) * 0.04;
+
+            // Rotación interactiva de la esfera
+            sphere.rotation.y += (mouse.x * 0.9 - sphere.rotation.y) * 0.025;
+            sphere.rotation.x += (mouse.y * 0.5 - sphere.rotation.x) * 0.025;
+
+            // Deformación orgánica: ondas que pulsan sobre la esfera
+            const posArr = geometry.attributes.position.array;
+            for (let i = 0; i < PARTICLE_COUNT; i++) {
+                const ox = originalPositions[i * 3];
+                const oy = originalPositions[i * 3 + 1];
+                const oz = originalPositions[i * 3 + 2];
+
+                // Combinación de ondas sinusoidales para movimiento orgánico
+                const wave =
+                    Math.sin(ox * 1.6 + t * 0.9) *
+                    Math.cos(oy * 1.4 + t * 0.65) *
+                    Math.sin(oz * 1.3 + t * 0.45) * 0.10;
+
+                const scale = 1 + wave;
+                posArr[i * 3] = ox * scale;
+                posArr[i * 3 + 1] = oy * scale;
+                posArr[i * 3 + 2] = oz * scale;
+            }
+            geometry.attributes.position.needsUpdate = true;
+
+            // Movimiento sutil de partículas ambientales
+            const aArr = ambGeo.attributes.position.array;
+            for (let i = 0; i < AMBIENT_COUNT; i++) {
+                aArr[i * 3 + 1] += Math.sin(t * 0.25 + i * 0.8) * 0.0015;
+                aArr[i * 3] += Math.cos(t * 0.18 + i * 0.5) * 0.001;
+            }
+            ambGeo.attributes.position.needsUpdate = true;
+            ambient.rotation.y = t * 0.015;
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        /* ------------------------------------------
+           Resize handler
+           ------------------------------------------ */
+        window.addEventListener('resize', () => {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+            const pr = Math.min(window.devicePixelRatio, 2);
+            renderer.setPixelRatio(pr);
+            sphereMaterial.uniforms.uPixelRatio.value = pr;
+            ambMaterial.uniforms.uPixelRatio.value = pr;
+        });
+    </script>
+
+    <!-- ======== WAVE CANVAS + INTERACCIONES ======== -->
+    <script>
+        /* ============================================
+           WAVE GRID — Canvas 2D con perspectiva
+           ============================================ */
+        const waveCanvas = document.getElementById('wave-canvas');
+        const wCtx = waveCanvas.getContext('2d');
+        let waveActive = false;
+        let waveTime = 0;
+
+        /** Ajusta el tamaño del canvas al contenedor */
+        function resizeWave() {
+            const container = waveCanvas.parentElement;
+            const rect = container.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio, 2);
+            const displayH = window.innerWidth < 768 ? 320 : 480;
+            waveCanvas.width = rect.width * dpr;
+            waveCanvas.height = displayH * dpr;
+            waveCanvas.style.width = rect.width + 'px';
+            waveCanvas.style.height = displayH + 'px';
+        }
+
+        /** Dibuja el grid de ondas con efecto de perspectiva */
+        function drawWave() {
+            if (!waveActive) return;
+            requestAnimationFrame(drawWave);
+
+            const w = waveCanvas.width;
+            const h = waveCanvas.height;
+            const dpr = Math.min(window.devicePixelRatio, 2);
+            wCtx.clearRect(0, 0, w, h);
+
+            // Calcular cantidad de puntos (limitar en mobile)
+            const step = 14 * dpr;
+            let cols = Math.floor(w / step);
+            let rows = Math.floor(h / (step * 1.25));
+            const maxDots = 2200;
+            while (cols * rows > maxDots) {
+                cols = Math.max(2, cols - 1);
+                rows = Math.max(2, rows - 1);
+            }
+
+            const spacingX = w / (cols - 1 || 1);
+            const spacingY = h / (rows - 1 || 1);
+            const centerX = w / 2;
+            const centerY = h * 0.45;
+
+            for (let i = 0; i < cols; i++) {
+                for (let j = 0; j < rows; j++) {
+                    const baseX = i * spacingX;
+                    const baseY = j * spacingY;
+
+                    // Coordenadas normalizadas [-1, 1]
+                    const nx = (baseX / w - 0.5) * 2;
+                    const ny = (baseY / h - 0.5) * 2;
+
+                    // Ondas superpuestas para movimiento complejo
+                    const wave1 = Math.sin(nx * 3.2 + waveTime * 1.3) *
+                        Math.cos(ny * 2.8 + waveTime * 0.85) * 28 * dpr;
+                    const wave2 = Math.sin(nx * 1.8 - waveTime * 0.55 + ny * 1.6) * 16 * dpr;
+                    const z = wave1 + wave2;
+
+                    // Proyección perspectiva simple
+                    const depth = ny + 1.6;
+                    const perspective = 550 * dpr;
+                    const scale = perspective / (perspective + Math.max(0, depth) * 110 * dpr);
+
+                    const px = centerX + (baseX - centerX) * scale;
+                    const py = centerY + (baseY - centerY) * 0.55 * scale + z * scale;
+
+                    // Tamaño y opacidad según profundidad
+                    const size = Math.max(0.5, 2.8 * scale * dpr);
+                    const alpha = Math.max(0.04, Math.min(0.85, scale * 0.95));
+
+                    // Color: verde a cian según altura de la onda
+                    const heightNorm = Math.max(0, Math.min(1, (z + 44 * dpr) / (88 * dpr)));
+                    const r = Math.floor(heightNorm * 15);
+                    const g = Math.floor(190 + heightNorm * 65);
+                    const b = Math.floor(90 + heightNorm * 100);
+
+                    wCtx.beginPath();
+                    wCtx.arc(px, py, size, 0, Math.PI * 2);
+                    wCtx.fillStyle = `rgba(${r},${g},${b},${alpha})`;
+                    wCtx.fill();
+                }
+            }
+
+            waveTime += 0.014;
+        }
+
+        resizeWave();
+        window.addEventListener('resize', resizeWave);
+
+        /* ============================================
+           INTERSECTION OBSERVER — Reveal + Wave
+           ============================================ */
+        const revealElements = document.querySelectorAll('.reveal');
+
+        // Observer para animaciones de entrada
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Observer dedicado para arrancar/parar la onda
+        const waveObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !waveActive) {
+                    waveActive = true;
+                    drawWave();
+                } else if (!entry.isIntersecting && waveActive) {
+                    waveActive = false;
+                }
+            });
+        }, { threshold: 0.05 });
+
+        waveObserver.observe(document.getElementById('visual'));
+
+        /* ============================================
+           SPOTLIGHT EN TARJETAS (hover sigue al mouse)
+           ============================================ */
+        document.querySelectorAll('.feature-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.background =
+                    `radial-gradient(circle 220px at ${x}px ${y}px, rgba(0,255,136,0.055), var(--card) 70%)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.background = 'var(--card)';
+            });
+        });
+
+        /* ============================================
+           NAVBAR — Opacidad al hacer scroll
+           ============================================ */
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            nav.style.background = window.scrollY > 60
+                ? 'rgba(5,5,5,0.92)'
+                : 'rgba(5,5,5,0.65)';
+        }, { passive: true });
+
+        /* ============================================
+           SMOOTH SCROLL para enlaces internos
+           ============================================ */
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if (href === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
